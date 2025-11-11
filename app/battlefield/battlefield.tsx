@@ -1,4 +1,5 @@
 import { game } from "./players";
+import { Hand } from "./hand/hand";
 
 export default function Battlefield() {
     return (
@@ -11,16 +12,17 @@ export default function Battlefield() {
 
 const players = game.map((player)=>{
     return(
-    <div className="player">
+    <div key={player.name} className="player">
         <div className="avatar">
-        <div>
-            {player.life}
+            <div>
+                {player.life}
+            </div>
+            <br></br>
+            <div>
+                {player.name}
+            </div>
         </div>
-        <br></br>
-        <div>
-            {player.name}
-        </div>
-        </div>
+        <Hand isMain={player.main} />
     </div>
     )
 })
